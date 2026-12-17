@@ -53,24 +53,24 @@ jobs:
         run: |
           APK=$(find app/build/outputs/apk/debug -name "*.apk" | head -n 1)
           test -n "$APK"
-          cp "$APK" CarreraTurboRD-v1.0.0.apk
-          ls -lh CarreraTurboRD-v1.0.0.apk
+          cp "$APK" CarreraTurboRD-v1.1.0.apk
+          ls -lh CarreraTurboRD-v1.1.0.apk
 
       - name: Upload workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: CarreraTurboRD-v1.0.0
-          path: CarreraTurboRD-v1.0.0.apk
+          name: CarreraTurboRD-v1.1.0
+          path: CarreraTurboRD-v1.1.0.apk
           if-no-files-found: error
 
       - name: Publish or update GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v1.0.0 >/dev/null 2>&1; then
-            gh release upload v1.0.0 CarreraTurboRD-v1.0.0.apk --clobber
+          if gh release view v1.1.0 >/dev/null 2>&1; then
+            gh release upload v1.1.0 CarreraTurboRD-v1.1.0.apk --clobber
           else
-            gh release create v1.0.0 CarreraTurboRD-v1.0.0.apk \
-              --title "Carrera Turbo RD v1.0.0" \
-              --notes "APK instalable de Carrera Turbo RD v1.0.0 compilado con GitHub Actions. LM Produce."
+            gh release create v1.1.0 CarreraTurboRD-v1.1.0.apk \
+              --title "Carrera Turbo RD v1.1.0" \
+              --notes "APK instalable de Carrera Turbo RD v1.1.0 compilado con GitHub Actions. LM Produce."
           fi
